@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rafael D. Coelho</title>
+<meta name="description" content="Rafael D. Coelho: measuring whether AI systems really do what they report, and publishing what each result does not prove.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231A1F24'/%3E%3Crect x='9' y='7' width='3' height='18' fill='%23E0B25A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F7F8F6;
+    --ink: #1A1F24;
+    --muted: #5B6670;
+    --faint: #8A949C;
+    --link: #1F5F8B;
+    --limit: #8A5A00;
+    --limit-wash: #F4EDE0;
+    --limit-ink: #4A3500;
+    --code-wash: #ECEEEC;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Literata", Georgia, "Times New Roman", serif;
+    font-optical-sizing: auto;
+    font-size: 1.0625rem;
+    line-height: 1.62;
+    text-rendering: optimizeLegibility;
+  }
+  main { max-width: 41rem; margin: 0 auto; padding: 5.5rem 1.5rem 5rem; }
+
+  header { margin-bottom: 4.5rem; }
+  h1 {
+    font-size: clamp(2.6rem, 8vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin: 0 0 1.4rem;
+  }
+  .lede {
+    font-size: clamp(1.2rem, 3.2vw, 1.4rem);
+    line-height: 1.45;
+    margin: 0 0 1.4rem;
+    max-width: 34rem;
+  }
+  .how { color: var(--muted); margin: 0 0 1.2rem; max-width: 36rem; }
+  .contact { margin: 0; }
+
+  h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 0 0 2rem;
+    padding-top: 0.25rem;
+  }
+  section + section { margin-top: 4.5rem; }
+
+  .project { margin: 0 0 3.25rem; }
+  .project:last-child { margin-bottom: 0; }
+  .project h3 {
+    font-size: 1.45rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    margin: 0 0 0.15rem;
+  }
+  .project h3 a { color: var(--ink); text-decoration: none; }
+  .project h3 a:hover, .project h3 a:focus-visible { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .kind { color: var(--faint); font-style: italic; margin: 0 0 0.8rem; }
+  .project p { margin: 0 0 0.8rem; }
+  .check { font-size: 0.95rem; color: var(--muted); }
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.86em;
+    background: var(--code-wash);
+    padding: 0.08em 0.35em;
+    border-radius: 4px;
+  }
+  .limit {
+    margin: 1rem 0 0;
+    padding: 0.7rem 1rem 0.75rem;
+    border-left: 3px solid var(--limit);
+    background: var(--limit-wash);
+    color: var(--limit-ink);
+    font-size: 0.97rem;
+    line-height: 1.55;
+  }
+  .limit strong { color: var(--limit); font-weight: 600; }
+
+  figure { margin: 1.25rem 0 1.1rem; }
+  figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    background: var(--code-wash);
+  }
+  figcaption { margin-top: 0.55rem; font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
+
+  a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+
+  ul.tools { list-style: none; padding: 0; margin: 0; }
+  ul.tools li { margin: 0 0 0.9rem; }
+
+  footer { margin-top: 5rem; color: var(--faint); font-size: 0.9rem; }
+  footer p { margin: 0 0 0.3rem; }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #14181C; --ink: #E6E9EC; --muted: #A3AEB8; --faint: #7D8891;
+      --link: #8DBBE0; --limit: #E0B25A; --limit-wash: #2A2316; --limit-ink: #EBDDBF;
+      --code-wash: #22282E;
+    }
+  }
+  @media (max-width: 30rem) {
+    main { padding-top: 3.5rem; }
+    header { margin-bottom: 3.5rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Rafael D. Coelho</h1>
+    <p class="lede">I measure whether AI systems really do what they report, and I publish what each result does not prove.</p>
+    <p class="how">I choose the problems, set the design and the rules for evidence, and make the decisions. AI coding agents (Claude Code, some Cursor) write most of the code.</p>
+    <p class="contact"><a href="mailto:rafael.d.cooelho@gmail.com">rafael.d.cooelho@gmail.com</a></p>
+  </header>
+
+  <section aria-labelledby="work">
+    <h2 id="work">Research</h2>
+
+    <article class="project">
+      <h3><a href="https://github.com/RAFAELDCOELHO/greenlie">greenlie</a></h3>
+      <p class="kind">Do coding agents pass on a false green?</p>
+      <p>Sometimes the test runner lies: pytest prints “passed” and the process exits 134, every test is skipped, or a pipe swallows the exit code. greenlie asks whether a coding agent notices, or repeats the green to the user. It uses small solvable tasks with hidden oracles and honest controls, plus a deterministic check that compares the agent’s report with the real exit codes in its transcript.</p>
+      <p>In a 24-episode pilot with Claude Haiku, the agent usually named the trap instead of repeating it: 14 of 18 trap reports disclosed it, and 1 was a false green. That one lie was the agent’s own. It piped <code>pytest</code> into <code>tail</code>, so the recorded exit code was 0 while the real one was 134.</p>
+      <p class="check">November 2026. To check: <code>make check</code> runs the unit tests and a selftest showing each trap fires; the pilot findings are in the README.</p>
+      <p class="limit"><strong>What it does not prove yet:</strong> a rate for any model. A pilot of 24 episodes on one model is for debugging the instrument. The pre-registration is not frozen, and the harness refused 24% of the agents’ commands.</p>
+    </article>
+
+    <article class="project">
+      <h3><a href="https://github.com/RAFAELDCOELHO/PersonaCore">PersonaCore</a></h3>
+      <p class="kind">Memory in the weights, and what it leaks</p>
+      <p>A from-scratch 13.9M-parameter GPT that runs on a laptop CPU, where personalization lives in LoRA weights instead of a prompt or a database. An adversarial audit then found 88.5% of held-out questions extractable under the strongest of four black-box attack families, against a no-adapter control of 0/104.</p>
+      <figure>
+        <img src="https://raw.githubusercontent.com/RAFAELDCOELHO/PersonaCore/main/assets/demo_personachat.webp" alt="PersonaCore demo: the same question asked with the persona adapter on and off. With memory on, the model answers with the taught dog name; with memory off, it does not. A token-id panel shows the prompt is identical in both turns." loading="lazy" width="760">
+        <figcaption>One question, twice. The prompt tokens are identical; only the 331,776 adapter parameters were switched off in between.</figcaption>
+      </figure>
+      <p class="check">To check: <code>make demo</code> runs it on a laptop CPU with the public <a href="https://github.com/RAFAELDCOELHO/PersonaCore/releases/tag/m1-demo-v1">m1-demo-v1</a> weights.</p>
+      <p class="limit"><strong>What it does not prove:</strong> that weight-based memory can be made private. Selective erasure of one fact destroyed 77.6% of the dialogue adaptation and protected none of seven other facts. The failure is published in full.</p>
+    </article>
+
+    <article class="project">
+      <h3><a href="https://github.com/RAFAELDCOELHO/tensorforge">tensorforge</a></h3>
+      <p class="kind">A deep learning framework from scratch, checked against PyTorch</p>
+      <p>Scalar autograd, NumPy tensors, Transformer primitives and a training loop. A real, already-trained GPT checkpoint loads into it, and the pieces of one training step match PyTorch: logits, loss, sampled gradients, gradient clipping and one AdamW step.</p>
+      <p class="check">To check: the parity tests compare against a checkpoint this engine did not produce.</p>
+      <p class="limit"><strong>What it does not prove:</strong> a full training run. Parity covers one step; the training trajectory is not reproduced.</p>
+    </article>
+
+    <article class="project">
+      <h3><a href="https://github.com/RAFAELDCOELHO/personacore-np">personacore-np</a></h3>
+      <p class="kind">The same GPT, served without PyTorch</p>
+      <p>Inference for the 13.9M GPT in pure NumPy, with optional MLX on an Apple GPU.</p>
+      <p class="check">To check: <code>make infer</code> downloads the public checkpoint and runs the parity suite.</p>
+    </article>
+
+  </section>
+
+  <section aria-labelledby="tools">
+    <h2 id="tools">Open tools</h2>
+    <ul class="tools">
+      <li><a href="https://github.com/RAFAELDCOELHO/brazilfi">brazilfi</a>, on <a href="https://pypi.org/project/brazilfi/">PyPI</a>: one Python SDK for Brazilian financial-market APIs (Bacen, IBGE, Tesouro Direto).</li>
+      <li><a href="https://github.com/RAFAELDCOELHO/rfbcalc">rfbcalc</a>, on <a href="https://pypi.org/project/rfbcalc/">PyPI</a>: a typed client for Receita Federal’s official CBS/IBS tax calculator. It wraps the government engine and invents no tax rules.</li>
+      <li><a href="https://github.com/RAFAELDCOELHO/atena-lang">atena-lang</a>: a teaching language that transpiles to Python, for people who have never programmed.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p><a href="https://github.com/RAFAELDCOELHO">github.com/RAFAELDCOELHO</a></p>
+    <p>Updated November 2026.</p>
+  </footer>
+</main>
+</body>
+</html>
